@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tentang Saya</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:linear-gradient(135deg,#D8B4F8,#e4ecf7);color:#333}
+
+header{
+position:fixed;
+top:0;width:100%;height:70px;
+display:flex;align-items:center;justify-content:center;
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(12px);
+}
+
+nav a{margin:0 25px;text-decoration:none;color:#333;position:relative}
+nav a.active::after{
+content:'';position:absolute;bottom:-5px;left:0;
+width:100%;height:3px;background:#6c8cff;border-radius:10px;
+}
+
+section{padding:130px 10% 60px;min-height:100vh}
+
+.card{
+background:#fff;
+padding:40px;
+border-radius:25px;
+box-shadow:0 15px 35px rgba(0,0,0,0.08);
+margin-bottom:40px;
+}
+
+.fade{opacity:0;transform:translateY(40px);transition:0.8s}
+.fade.show{opacity:1;transform:translateY(0)}
+
+footer{background:#2f3e55;color:#fff;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<a href="index.html">Beranda</a>
+<a href="tentang.html" class="active">Tentang Saya</a>
+<a href="keahlian.html">Keahlian</a>
+<a href="hubungi.html">Hubungi Saya</a>
+</nav>
+</header>
+
+<section>
+
+<div class="card fade">
+<h2>Biodata</h2>
+<p>Nama : Widiya Aini Nadziroh</p>
+<p>Bidang : Teknik Komputer & Jaringan</p>
+<p>Email : nadrizohdea@gmail.com</p>
+</div>
+
+<div class="fade">
+<h2>Tentang Diri Saya</h2>
+<p>
+Saya adalah pribadi yang disiplin, teliti, dan senang mempelajari teknologi baru.
+Terbiasa melakukan konfigurasi perangkat jaringan, instalasi sistem,
+serta troubleshooting jaringan skala kecil hingga menengah.
+</p>
+</div>
+
+</section>
+
+<footer>
+© 2026 deaa | About Me
+</footer>
+
+<script>
+const faders=document.querySelectorAll('.fade');
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+observer.unobserve(entry.target);
+}
+});
+},{threshold:0.3});
+faders.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beranda - Portofolio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{
+background:linear-gradient(135deg,#D8B4F8,#e4ecf7);
+color:#333;
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+height:70px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(12px);
+z-index:1000;
+}
+
+nav a{
+margin:0 25px;
+text-decoration:none;
+color:#333;
+font-weight:500;
+position:relative;
+padding-bottom:5px;
+}
+
+nav a.active::after{
+content:'';
+position:absolute;
+left:0;bottom:0;
+width:100%;height:3px;
+background:#6c8cff;
+border-radius:10px;
+}
+
+section{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:120px 10% 60px;
+}
+
+.container{
+display:flex;
+align-items:center;
+gap:60px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.container img{
+width:260px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.1);
+}
+
+.text{max-width:500px}
+
+.text h1{
+font-size:38px;
+margin-bottom:15px;
+}
+
+.text p{
+line-height:1.7;
+font-size:17px;
+}
+
+.fade{
+opacity:0;
+transform:translateY(40px);
+transition:0.8s ease;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+footer{
+background:#2f3e55;
+color:#fff;
+text-align:center;
+padding:25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<a href="index.html" class="active">Beranda</a>
+<a href="tentang.html">Tentang Saya</a>
+<a href="keahlian.html">Keahlian</a>
+<a href="hubungi.html">Hubungi Saya</a>
+</nav>
+</header>
+
+<section>
+<div class="container">
+<img src="https://via.placeholder.com/300x450" class="fade">
+<div class="text fade">
+<h1>Widiya Aini Nadziroh</h1>
+<p>
+Saya berfokus pada bidang Teknik Komputer dan Jaringan,
+memiliki minat dalam konfigurasi jaringan, server, troubleshooting,
+serta pengembangan sistem berbasis web modern.
+</p>
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 deaa | Professional Portfolio
+</footer>
+
+<script>
+const elements=document.querySelectorAll('.fade');
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+observer.unobserve(entry.target);
+}
+});
+},{threshold:0.3});
+
+elements.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
